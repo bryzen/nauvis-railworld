@@ -15,7 +15,8 @@ local military = set{
   "stone-wall", "gate", "heavy-armor", "gun-turret", "land-mine", "flamethrower", "rocketry", "explosive-rocketry",
   "tank", "laser", "laser-turret", "energy-shield-equipment", "energy-shield-mk2-equipment",
   "personal-laser-defense-equipment", "discharge-defense-equipment", "defender", "distractor", "destroyer",
-  "artillery", "railgun", "tesla-weapons", "rocket-turret", "captivity", "health"
+  "artillery", "railgun", "tesla-weapons", "rocket-turret", "captivity", "health",
+  "biter-egg-handling", "captive-biter-spawner"
 }
 local combat_effects = set{"ammo-damage", "turret-attack", "gun-speed", "artillery-range", "maximum-following-robots-count"}
 for name, prototype in pairs(tech) do
@@ -26,7 +27,10 @@ for name, prototype in pairs(tech) do
 end
 
 ---- 2. Tech changes ----------------------------------------------------------
-local frontiers = {["planet-discovery-vulcanus"] = "rw-volcanic-frontier", ["planet-discovery-fulgora"] = "rw-ruins-frontier"}
+local frontiers = {["planet-discovery-vulcanus"] = "rw-volcanic-frontier", ["planet-discovery-fulgora"] = "rw-ruins-frontier",
+                   ["planet-discovery-gleba"] = "rw-jungle-frontier",
+                   -- Combat techs whose successors now depend on the jungle instead
+                   ["biter-egg-handling"] = "agricultural-science-pack", ["rocket-turret"] = "carbon-fiber"}
 for _, prototype in pairs(tech) do
   for index, name in pairs(prototype.prerequisites or {}) do
     prototype.prerequisites[index] = frontiers[name] or name
@@ -51,6 +55,7 @@ table.insert(tech["automated-rail-transportation"].effects, {type = "unlock-reci
 -- Ground techs reward the region directly, without a detour through orbit
 retune("turbo-transport-belt", {"logistics-3", "metallurgic-science-pack"}, 500, 30, {"automation", "logistic", "chemical", "production", "metallurgic"})
 retune("coal-liquefaction", {"metallurgic-science-pack"}, 300, 30, {"automation", "logistic", "chemical", "metallurgic"})
+retune("carbon-fiber", {"agricultural-science-pack"}, 300, 30, {"automation", "logistic", "chemical", "agricultural"})
 table.insert(tech["asteroid-reprocessing"].prerequisites, "space-science-pack")
 
 ---- 3. Cheaper rail ----------------------------------------------------------
@@ -84,11 +89,14 @@ for _, name in pairs{"metallurgic-science-pack", "acid-neutralisation", "foundry
   recipe[name].surface_conditions = nil
 end
 
+require("prototypes.jungle-recipes")
+
 ---- 5. Remove military and not-yet-reachable techs ---------------------------
 local future = set{"space-platform-thruster", "planet-discovery-gleba", "planet-discovery-fulgora", "planet-discovery-aquilo",
-                   "planet-discovery-vulcanus", "stellar-discovery-solar-system-edge", "lightning-collector", "rail-support-foundations"}
+                   "planet-discovery-vulcanus", "stellar-discovery-solar-system-edge", "lightning-collector", "rail-support-foundations", "heating-tower"}
 local packs = set{"automation-science-pack", "logistic-science-pack", "chemical-science-pack", "production-science-pack",
-                  "utility-science-pack", "space-science-pack", "metallurgic-science-pack", "electromagnetic-science-pack"}
+                  "utility-science-pack", "space-science-pack", "metallurgic-science-pack", "electromagnetic-science-pack",
+                  "agricultural-science-pack"}
 
 -- A removed military prerequisite is replaced by that tech's own prerequisites.
 local function surviving(name, into, seen)
@@ -204,6 +212,13 @@ local function hide_item(name)
     end
   end
 end
+-- Productivity research shouldn't list recipes that are gone
+for _, prototype in pairs(tech) do
+  for index = #(prototype.effects or {}), 1, -1 do
+    local effect = prototype.effects[index]
+    if effect.type == "change-recipe-productivity" and removed_recipes[effect.recipe] then table.remove(prototype.effects, index) end
+  end
+end
 local produced = {}
 for name, prototype in pairs(recipe) do
   if removed_recipes[name] then
@@ -237,10 +252,11 @@ for name in pairs(removed_recipes) do
     end
   end
 end
-for _, name in pairs{"yumako", "jellynut", "spoilage", "biter-egg", "promethium-asteroid-chunk"} do hide_item(name) end
+for _, name in pairs{"spoilage", "biter-egg", "promethium-asteroid-chunk"} do hide_item(name) end
 
 -- Nothing left to shoot
 data.raw.car.car.guns = nil
+data.raw["spider-vehicle"].spidertron.guns = nil
 for _, lab in pairs(data.raw.lab) do
   local inputs = {}
   for _, pack in ipairs(lab.inputs) do if packs[pack] then inputs[#inputs + 1] = pack end end
@@ -253,7 +269,19 @@ recipe["cliff-explosives"].ingredients = {
   {type = "item", name = "iron-plate", amount = 5},
   {type = "item", name = "barrel", amount = 1}
 }
-for _, name in pairs{"discharge-defense-remote", "artillery-targeting-remote", "spidertron-remote"} do hide_item(name) end
-for _, name in pairs{"give-discharge-defense-remote", "give-artillery-targeting-remote", "give-spidertron-remote"} do
+for _, name in pairs{"discharge-defense-remote", "artillery-targeting-remote"} do hide_item(name) end
+for _, name in pairs{"give-discharge-defense-remote", "give-artillery-targeting-remote"} do
   if data.raw.shortcut[name] then data.raw.shortcut[name] = nil end
 end
+
+---- 7. Recycling --------------------------------------------------------------
+-- These were generated from the vanilla ingredients, before the changes above.
+local recycling = require("__recycler__.recycling")
+for _, name in pairs{"rail", "locomotive", "cargo-wagon", "solar-panel-equipment", "cliff-explosives", "agricultural-tower", "biolab",
+                     "efficiency-module-3", "productivity-module-3", "spidertron", "overgrowth-yumako-soil", "overgrowth-jellynut-soil"} do
+  local unlocks = tech.recycling.effects
+  local count = #unlocks
+  recycling.generate_recycling_recipe(recipe[name])
+  while #unlocks > count do table.remove(unlocks) end -- already unlocked by the original entry
+end
+recipe["nutrients-recycling"].results = {{type = "item", name = "nutrients", amount = 1, independent_probability = 0.25}}

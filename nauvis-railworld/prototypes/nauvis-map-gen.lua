@@ -15,6 +15,13 @@ local regions =
     controls = {"scrap", "fulgora_islands"},
     elevation = "fulgora_elevation",
     aux = "aux_basic", moisture = "moisture_basic", temperature = "temperature_basic"
+  },
+  {
+    name = "jungle", planet = "gleba", expressions = {"^gleba_"},
+    liquids = {["gleba-deep-lake"] = 8}, controls = {"gleba_stone", "gleba_plants", "gleba_water"},
+    -- Dry rim, so rails can enter anywhere
+    elevation = "lerp(12, gleba_elevation, clamp(rw_jungle_edge / 40, 0, 1))",
+    aux = "gleba_aux", moisture = "gleba_moisture", temperature = "gleba_temperature"
   }
 }
 for _, region in pairs(regions) do
@@ -33,6 +40,16 @@ local landfill = data.raw.item.landfill.place_as_tile.tile_condition
 if landfill then
   table.insert(landfill, "oil-ocean-shallow")
   table.insert(landfill, "oil-ocean-shallow-2")
+end
+
+-- Gleba gives some prototypes that other planets also use its own distribution.
+local overrides = {}
+for key, expression in pairs(data.raw.planet.gleba.map_gen_settings.property_expression_names) do
+  local category, name, field = key:match("^(%a+):(.+):(%a+)$")
+  if category then
+    overrides[category .. ":" .. name] = overrides[category .. ":" .. name] or {}
+    overrides[category .. ":" .. name][field] = expression
+  end
 end
 
 ---- 1. Recentre each planet's noise expressions on its region.
@@ -132,7 +149,7 @@ end
 -- Coal exists on both sides of the volcanic border, with a different distribution on each.
 local coal = data.raw.resource.coal.autoplace
 for _, field in pairs{"probability", "richness"} do
-  coal[field .. "_expression"] = "if(rw_volcanic_edge > 0, vulcanus_coal_" .. field .. ", if(rw_ruins_edge > 0, 0, " .. coal[field .. "_expression"] .. "))"
+  coal[field .. "_expression"] = "if(rw_volcanic_edge > 0, vulcanus_coal_" .. field .. ", if(rw_any_edge > 0, 0, " .. coal[field .. "_expression"] .. "))"
 end
 for name, prefix in pairs{["tungsten-ore"] = "vulcanus_tungsten_ore", calcite = "vulcanus_calcite", ["sulfuric-acid-geyser"] = "vulcanus_sulfuric_acid_geyser"} do
   local autoplace = data.raw.resource[name].autoplace
@@ -146,7 +163,15 @@ for type_name, prototypes in pairs(data.raw) do
     local temperate = nauvis.autoplace_settings[category].settings
     for name, prototype in pairs(prototypes) do
       local control = type(prototype.autoplace) == "table" and prototype.autoplace.control
+      local override = overrides[category .. ":" .. name]
       if name == "coal" then -- done above
+      elseif override and prototype.autoplace then
+        for field, expression in pairs(override) do
+          local outside = temperate[name] and prototype.autoplace[field .. "_expression"] or 0
+          prototype.autoplace[field .. "_expression"] =
+            "if(rw_jungle_edge > 0, " .. expression .. ", if(rw_any_edge > 0, 0, " .. outside .. "))"
+        end
+      elseif control == "gleba_plants" then restrict(prototype, regions[3], "0")
       elseif owner[category][name] then restrict(prototype, owner[category][name], "0")
       elseif temperate[name] or control == "trees" or control == "rocks" then restrict(prototype, nil, "0")
       end

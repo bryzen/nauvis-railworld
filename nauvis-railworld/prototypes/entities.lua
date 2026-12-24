@@ -108,6 +108,17 @@ charged.energy_source.fuel_categories = {"chemical", "rw-charge"}
 charged.energy_source.burnt_inventory_size = 2
 data:extend{charged, item("item-with-entity-data", "locomotive", "rw-superconducting-locomotive", charge_tint, {order = "c[rolling-stock]-a[locomotive]-bb"})}
 
+-- Carbon fiber wagons: jungle product, half the weight of the tungsten ones and half as much again inside
+local fiber_tint = {0.55, 0.85, 0.5}
+data:extend{
+  entity("cargo-wagon", "cargo-wagon", "rw-fiber-cargo-wagon", fiber_tint,
+    {inventory_size = 120, weight = 750, braking_force = 9, max_speed = 3, color = {0.25, 0.6, 0.2, 1}}),
+  item("item-with-entity-data", "cargo-wagon", "rw-fiber-cargo-wagon", fiber_tint, {order = "c[rolling-stock]-b[cargo-wagon]-c"}),
+  entity("fluid-wagon", "fluid-wagon", "rw-fiber-fluid-wagon", fiber_tint,
+    {capacity = 150000, weight = 750, braking_force = 9, max_speed = 3, color = {0.25, 0.6, 0.2, 1}}),
+  item("item-with-entity-data", "fluid-wagon", "rw-fiber-fluid-wagon", fiber_tint, {order = "c[rolling-stock]-c[fluid-wagon]-c"}),
+}
+
 local express_tint = {0.5, 0.9, 1}
 data:extend{
   entity("locomotive", "locomotive", "rw-express", express_tint,

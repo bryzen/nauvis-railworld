@@ -22,8 +22,13 @@ Space Age on one planet. Every other world becomes a distant region of Nauvis, a
 - Superconducting locomotive, needing products of both regions, and rechargeable charge cells.
 - Upgrade step in `scripts/setup.lua` that adds new regions to old saves.
 
+## Built in 0.3
+- Jungle, using the Gleba generator. No new locked machine: crops only grow on jungle soil.
+- No spoilage and no creatures, so `prototypes/jungle-recipes.lua` replaces both. Jungle pods stand in for pentapod and biter eggs.
+- Carbon fiber wagons, needing products of the volcanic region and the jungle.
+
 ## Next
-1. Jungle and frozen regions, each with a train tier.
+1. Frozen region (without freezing or heating), with a train tier.
 2. Orbital endgame project supplied by every region. There is no victory condition until then.
 
 ## Code map

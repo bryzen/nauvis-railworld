@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+  Features:
+    - Added the jungle region with yumako, jellynut and everything grown from them. Nothing spoils.
+    - Added carbon fiber wagons.
+    - Existing saves gain the new region where nothing has been built yet.
+  Changes:
+    - Jungle pods replace pentapod and biter eggs. They are grown from nutrients, jelly and water.
+    - Bacteria are crafted into ore.
+    - Spidertrons are available, unarmed.
+  Bugfixes:
+    - Recycling now returns the ingredients this mod uses. Cliff explosives no longer return grenades.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.0
   Features:
     - Added the scrap ruins region with scrap, holmium and a sea of heavy oil.
