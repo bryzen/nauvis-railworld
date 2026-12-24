@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.0
+  Features:
+    - Added the orbital ring, a late project in four quarters, each built from one region's products and assembled on a space platform.
+    - Each finished quarter adds 50% to solar power on Nauvis. Completing the ring wins the game.
+    - Added a window showing ring progress, and a setting for the size of the ring.
+---------------------------------------------------------------------------------------------------
 Version: 0.4.0
   Features:
     - Added the frozen region with ammonia, lithium brine, fluorine and oil. Nothing freezes and nothing needs heating.

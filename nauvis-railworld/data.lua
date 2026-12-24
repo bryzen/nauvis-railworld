@@ -1,4 +1,5 @@
 require("prototypes.region-noise")
 require("prototypes.entities")
 require("prototypes.recipes")
+require("prototypes.ring")
 require("prototypes.technology")

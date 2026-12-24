@@ -32,3 +32,15 @@ tech("rw-frozen-frontier", "planet-discovery-aquilo", {"elevated-rail", "metallu
   {"rw-ammonia-works", "ammoniacal-solution-separation", "ice-platform", "ice-melting", "solid-fuel-from-ammonia", "ammonia-rocket-fuel"})
 tech("rw-fusion-trains", "fusion-reactor", {"rw-superconducting-trains", "fusion-reactor"}, 2000, 30,
   {"automation", "logistic", "chemical", "metallurgic", "electromagnetic", "agricultural", "cryogenic"}, {"rw-fusion-locomotive"})
+
+-- The orbital ring. Each quarter opens with its own region, in any order after the first.
+tech("rw-orbital-ring", "space-platform", {"metallurgic-science-pack", "space-science-pack", "production-science-pack", "utility-science-pack"}, 2000, 30,
+  {"automation", "logistic", "chemical", "production", "utility", "space", "metallurgic"},
+  {"rw-ring-dock", "rw-ring-frame", "rw-ring-girder", "rw-ring-section-volcanic"})
+tech("rw-ring-coils", "electromagnetic-plant", {"rw-orbital-ring", "electromagnetic-science-pack"}, 1000, 30,
+  {"automation", "logistic", "chemical", "production", "utility", "space", "metallurgic", "electromagnetic"}, {"rw-ring-coil", "rw-ring-section-ruins"})
+tech("rw-ring-tethers", "carbon-fiber", {"rw-orbital-ring", "carbon-fiber"}, 1000, 30,
+  {"automation", "logistic", "chemical", "production", "utility", "space", "metallurgic", "agricultural"}, {"rw-ring-tether", "rw-ring-section-jungle"})
+tech("rw-ring-drives", "fusion-reactor", {"rw-orbital-ring", "fusion-reactor"}, 2000, 30,
+  {"automation", "logistic", "chemical", "production", "utility", "space", "metallurgic", "electromagnetic", "agricultural", "cryogenic"},
+  {"rw-ring-drive", "rw-ring-section-frozen"})

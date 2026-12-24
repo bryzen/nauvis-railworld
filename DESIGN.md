@@ -32,11 +32,17 @@ Space Age on one planet. Every other world becomes a distant region of Nauvis, a
 - Ammonia works (frozen ground or ice platforms only). Ice no longer melts under machines.
 - Fusion locomotive, needing products of all four regions.
 
+## Built in 0.5
+- Orbital ring, the way to win. Four quarters, 100 sections each by default, one rocket of parts per section.
+- Ring docks (space platform only) run recipes with no product. `scripts/ring.lua` counts finished crafts per force.
+- Quarters can be built in any order once researched. Each adds 50% to solar output on Nauvis.
+
 ## Next
-1. Orbital endgame project supplied by every region. There is no victory condition until then.
+Balance and polish from actual play.
 
 ## Code map
 - `prototypes/region-noise.lua`: where regions are. `nauvis-map-gen.lua`: what generates in them.
 - `prototypes/progression.lua`: tech tree and recipe changes.
 - `prototypes/remove-planets.lua`, `remove-hazards.lua`: removals.
+- `prototypes/ring.lua`, `scripts/ring.lua`: the endgame project.
 - `scripts/`: hubs, express railcars, windows, world setup.

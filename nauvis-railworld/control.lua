@@ -1,4 +1,5 @@
 require("scripts.setup")
 require("scripts.gui")
+require("scripts.ring")
 local events = require("scripts.events")
 events.install()
