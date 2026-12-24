@@ -1,0 +1,123 @@
+local function clone(kind, source, name)
+  local prototype = table.deepcopy(data.raw[kind][source])
+  prototype.name = name
+  if prototype.minable then prototype.minable.result = name end
+  prototype.factoriopedia_simulation = nil
+  prototype.next_upgrade = nil
+  return prototype
+end
+local function tinted_icon(source, tint)
+  return {{icon = source.icon, icon_size = source.icon_size or 64, tint = tint}}
+end
+local function item(kind, source, name, tint, overrides)
+  local prototype = clone(kind, source, name)
+  prototype.icons = tinted_icon(prototype, tint)
+  prototype.icon = nil
+  if prototype.place_result then prototype.place_result = name end
+  for key, value in pairs(overrides or {}) do prototype[key] = value end
+  return prototype
+end
+local function entity(kind, source, name, tint, overrides)
+  local prototype = clone(kind, source, name)
+  prototype.icons = tinted_icon(prototype, tint)
+  prototype.icon = nil
+  for key, value in pairs(overrides or {}) do prototype[key] = value end
+  return prototype
+end
+-- Tint every sprite layer that is neither shadow nor light.
+local function tint_sprites(node, tint)
+  if type(node) ~= "table" then return end
+  if (node.filename or node.filenames or node.stripes) and not node.draw_as_shadow and not node.draw_as_glow and not node.draw_as_light then
+    node.tint = tint
+  end
+  for _, child in pairs(node) do tint_sprites(child, tint) end
+end
+
+data:extend{{type = "recipe-category", name = "rw-volcanic-processing"}}
+
+---- Volcanic refinery: first-stage volcanic recipes, volcanic ground only
+local refinery_tint = {1, 0.62, 0.5}
+local refinery = entity("assembling-machine", "foundry", "rw-volcanic-refinery", refinery_tint,
+{
+  crafting_categories = {"rw-volcanic-processing"},
+  crafting_speed = 2,
+  energy_usage = "1500kW",
+  effect_receiver = {base_effect = {productivity = 0}},
+  tile_buildability_rules =
+  {
+    {area = {{-2.4, -2.4}, {2.4, 2.4}}, required_tiles = {layers = {rw_volcanic_ground = true}}, remove_on_collision = false}
+  }
+})
+tint_sprites(refinery.graphics_set, refinery_tint)
+data:extend{refinery, item("item", "foundry", "rw-volcanic-refinery", refinery_tint, {order = "d[foundry]-0", default_import_location = "nauvis"})}
+
+---- Hub marker
+local hub_tint = {0.55, 0.8, 1}
+local hub = entity("radar", "radar", "rw-hub", hub_tint,
+{
+  energy_source = {type = "void"},
+  max_distance_of_nearby_sector_revealed = 4,
+  max_distance_of_sector_revealed = 4,
+  fast_replaceable_group = "rw-hub"
+})
+tint_sprites(hub.pictures, hub_tint)
+data:extend{hub, item("item", "radar", "rw-hub", hub_tint, {subgroup = "train-transport", order = "z[hub]"})}
+
+---- Trains
+local tungsten_tint = {0.72, 0.62, 0.95}
+data:extend{
+  entity("locomotive", "locomotive", "rw-tungsten-locomotive", tungsten_tint,
+    {max_speed = 1.7, max_power = "1500kW", weight = 2500, braking_force = 25, color = {0.45, 0.3, 0.8, 1}}),
+  item("item-with-entity-data", "locomotive", "rw-tungsten-locomotive", tungsten_tint, {order = "c[rolling-stock]-a[locomotive]-b"}),
+  entity("cargo-wagon", "cargo-wagon", "rw-heavy-cargo-wagon", tungsten_tint,
+    {inventory_size = 80, weight = 1500, braking_force = 6, max_speed = 2, color = {0.45, 0.3, 0.8, 1}}),
+  item("item-with-entity-data", "cargo-wagon", "rw-heavy-cargo-wagon", tungsten_tint, {order = "c[rolling-stock]-b[cargo-wagon]-b"}),
+  entity("fluid-wagon", "fluid-wagon", "rw-heavy-fluid-wagon", tungsten_tint,
+    {capacity = 100000, weight = 1500, braking_force = 6, max_speed = 2, color = {0.45, 0.3, 0.8, 1}}),
+  item("item-with-entity-data", "fluid-wagon", "rw-heavy-fluid-wagon", tungsten_tint, {order = "c[rolling-stock]-c[fluid-wagon]-b"}),
+}
+local express_tint = {0.5, 0.9, 1}
+data:extend{
+  entity("locomotive", "locomotive", "rw-express", express_tint,
+    {max_speed = 1.7, max_power = "1200kW", weight = 1200, braking_force = 25, energy_source = {type = "void"}, color = {0.1, 0.6, 0.9, 1}}),
+  item("item-with-entity-data", "locomotive", "rw-express", express_tint, {order = "c[rolling-stock]-a[locomotive]-c"}),
+}
+
+---- Track crew: early drones that need no power, meant for laying rail
+local crew_tint = {1, 0.85, 0.4}
+local drone = entity("construction-robot", "construction-robot", "rw-track-drone", crew_tint,
+  {energy_per_move = "0J", energy_per_tick = "0J", speed = 0.05, max_payload_size = 1})
+local harness = item("armor", "modular-armor", "rw-crew-harness", crew_tint, {equipment_grid = "rw-crew-grid", resistances = {}, order = "a[crew-harness]"})
+local crew_port = clone("roboport-equipment", "personal-roboport-equipment", "rw-crew-roboport")
+crew_port.take_result = "rw-crew-roboport"
+crew_port.robot_limit = 15
+crew_port.construction_radius = 20
+crew_port.energy_source = {type = "electric", buffer_capacity = "1MJ", input_flow_limit = "200kW", usage_priority = "secondary-input"}
+crew_port.charging_energy = "50kW"
+local crew_port_item = item("item", "personal-roboport-equipment", "rw-crew-roboport", crew_tint, {order = "e[robotics]-a[crew-roboport]"})
+crew_port_item.place_as_equipment_result = "rw-crew-roboport"
+data:extend{
+  {type = "equipment-grid", name = "rw-crew-grid", width = 4, height = 4, equipment_categories = {"armor"}},
+  drone, item("item", "construction-robot", "rw-track-drone", crew_tint, {order = "a[robot]-a[track-drone]"}),
+  harness, crew_port, crew_port_item
+}
+-- Worn armour picks its character sprites from this list.
+for _, animation in pairs(data.raw.character.character.animations) do
+  for _, armor in pairs(animation.armors or {}) do
+    if armor == "modular-armor" then table.insert(animation.armors, "rw-crew-harness") break end
+  end
+end
+for _, corpse in pairs(data.raw["character-corpse"]) do
+  local map = corpse.armor_picture_mapping
+  if map and map["modular-armor"] then map["rw-crew-harness"] = map["modular-armor"] end
+end
+
+---- Express controls
+local locomotive_icon = data.raw["item-with-entity-data"].locomotive.icon
+local hub_icon = data.raw.item.radar.icon
+data:extend{
+  {type = "custom-input", name = "rw-call-express", key_sequence = "CONTROL + SHIFT + E", action = "lua"},
+  {type = "custom-input", name = "rw-hub-directory", key_sequence = "CONTROL + SHIFT + H", action = "lua"},
+  {type = "shortcut", name = "rw-call-express", action = "lua", associated_control_input = "rw-call-express", technology_to_unlock = "rw-express-travel", icon = locomotive_icon, icon_size = 64, small_icon = locomotive_icon, small_icon_size = 64},
+  {type = "shortcut", name = "rw-hub-directory", action = "lua", associated_control_input = "rw-hub-directory", technology_to_unlock = "automated-rail-transportation", icon = hub_icon, icon_size = 64, small_icon = hub_icon, small_icon_size = 64},
+}

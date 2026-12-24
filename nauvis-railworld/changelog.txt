@@ -1,0 +1,4 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+  Features:
+    - First playable version with Nauvis and the volcanic region.
