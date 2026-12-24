@@ -46,6 +46,9 @@ Space Age on one planet. Every other world becomes a distant region of Nauvis, a
 - Trade window, and hub statistics for drills (estimated from their speed) and agricultural towers.
 - `prototypes/city-data.lua` holds every city's needs, products and look. Adding a city is mostly an entry there.
 
+## Built in 0.7
+- The ruins city, and the ruins workshop for its finished goods, since the breaker can't choose recipes.
+
 ## Next
 Balance and polish from actual play.
 

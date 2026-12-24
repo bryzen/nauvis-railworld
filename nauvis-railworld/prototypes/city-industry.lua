@@ -18,3 +18,6 @@ end
 
 -- No oil in the volcanic region. The foundry and the big drill already need goods made from it.
 import("metallurgic-science-pack", "plastic-bar", 1)
+-- Scrap holds neither plastic nor copper plate. Superconductors already need both.
+import("electromagnetic-science-pack", "copper-plate", 2)
+import("electromagnetic-plant", "plastic-bar", 20)

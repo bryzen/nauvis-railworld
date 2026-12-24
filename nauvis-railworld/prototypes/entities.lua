@@ -68,6 +68,22 @@ tint_sprites(breaker.graphics_set, breaker_tint)
 tint_sprites(breaker.graphics_set_flipped, breaker_tint)
 data:extend{breaker, item("item", "recycler", "rw-scrap-breaker", breaker_tint, {default_import_location = "nauvis"})}
 
+-- The breaker only sorts scrap, so the ruins' finished goods get a building of their own
+data:extend{{type = "recipe-category", name = "rw-ruins-industry"}}
+local ruins_workshop = entity("assembling-machine", "electromagnetic-plant", "rw-ruins-workshop", breaker_tint,
+{
+  crafting_categories = {"rw-ruins-industry"},
+  crafting_speed = 2,
+  energy_usage = "1000kW",
+  effect_receiver = {base_effect = {productivity = 0}},
+  tile_buildability_rules =
+  {
+    {area = {{-1.9, -1.9}, {1.9, 1.9}}, required_tiles = {layers = {rw_ruins_ground = true}}, remove_on_collision = false}
+  }
+})
+tint_sprites(ruins_workshop.graphics_set, breaker_tint)
+data:extend{ruins_workshop, item("item", "electromagnetic-plant", "rw-ruins-workshop", breaker_tint, {default_import_location = "nauvis"})}
+
 ---- Ammonia works: ammonia and lithium, frozen ground only
 data:extend{{type = "recipe-category", name = "rw-frozen-processing"}}
 local works_tint = {0.7, 0.9, 1}

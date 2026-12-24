@@ -7,7 +7,7 @@ local cities =
   minutes = {10, 20, 30, 45, 60}, -- fully supplied minutes to reach each level
   growth = 0.5,                   -- each level adds this share of the base amount to every need
   bonus = 0.1,                    -- productivity per level
-  order = {"volcanic"},
+  order = {"volcanic", "ruins"},
   regions = {}
 }
 
@@ -23,6 +23,20 @@ cities.regions.volcanic =
   boosted = {"metallurgic-science-pack", "tungsten-carbide", "tungsten-plate", "molten-iron-from-lava", "molten-copper-from-lava"},
   exports = {"metallurgic-science-pack", "tungsten-plate", "tungsten-carbide", "foundry", "big-mining-drill"},
   houses = {"storage-tank", "reactor", "furnace", "roboport"}
+}
+
+cities.regions.ruins =
+{
+  frontier = "rw-ruins-frontier", icon = "scrap", tint = {0.88, 0.76, 1},
+  goods = {
+    {"plastic-bar", 20, 0}, {"copper-plate", 40, 0}, {"steel-plate", 15, 0},
+    {"electric-engine-unit", 4, 2}, {"tungsten-plate", 4, 3}, {"bioflux", 4, 4}
+  },
+  machine = "rw-ruins-industry",
+  industry = {"electromagnetic-science-pack", "superconductor", "electromagnetic-plant"},
+  boosted = {"electromagnetic-science-pack", "superconductor", "scrap-recycling"},
+  exports = {"electromagnetic-science-pack", "superconductor", "electromagnetic-plant", "holmium-plate", "supercapacitor"},
+  houses = {"ruin-dome", "accumulator", "ruin-hall", "roboport"}
 }
 
 return cities

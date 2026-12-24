@@ -16,19 +16,27 @@ local function hub_picture(tint)
 end
 
 ---- Buildings borrow machine graphics at a smaller scale
-local base, age = "__base__/graphics/entity/", "__space-age__/graphics/entity/"
+local base = "__base__/graphics/entity/"
 local house_sprites =
 {
   ["storage-tank"] = {file = base .. "storage-tank/storage-tank", width = 219, height = 235, shadow = {291, 153}, scale = 0.36, half = 0.95, drop = {0.5, 0.15}},
   reactor = {file = base .. "nuclear-reactor/reactor", width = 302, height = 318, shadow = {525, 323}, scale = 0.32, half = 1.35, drop = {1, 0}},
   furnace = {file = base .. "steel-furnace/steel-furnace", width = 171, height = 174, shadow = {277, 85}, scale = 0.5, half = 0.9, drop = {0.6, 0.35}},
-  roboport = {file = base .. "roboport/roboport-base", width = 228, height = 277, shadow_file = base .. "roboport/roboport-shadow", shadow = {294, 201}, scale = 0.38, half = 1.2, drop = {0.6, 0.4}}
+  roboport = {file = base .. "roboport/roboport-base", width = 228, height = 277, shadow_file = base .. "roboport/roboport-shadow", shadow = {294, 201}, scale = 0.38, half = 1.2, drop = {0.6, 0.4}},
+  accumulator = {file = base .. "accumulator/accumulator", width = 130, height = 189, shadow = {234, 106}, scale = 0.45, half = 0.9, drop = {0.8, 0.2}},
+  -- Old Fulgoran buildings, with their shadows already in the picture
+  ["ruin-dome"] = {file = "__space-age__/graphics/decorative/fulgoran-ruin/fulgoran-ruin-big", width = 448, height = 320, x = 448, y = 320, scale = 0.42, half = 1.3},
+  ["ruin-hall"] = {file = "__space-age__/graphics/decorative/fulgoran-ruin/fulgoran-ruin-big", width = 448, height = 320, x = 896, y = 320, scale = 0.42, half = 1.3}
 }
-local house_names = {}
 local function house(region, kind, tint)
   local source = house_sprites[kind]
   local name = "rw-house-" .. region .. "-" .. kind
   local s = source.scale
+  local layers = {{filename = source.file .. ".png", width = source.width, height = source.height, x = source.x, y = source.y, scale = s, shift = {0, -0.1}, tint = tint}}
+  if source.shadow then
+    table.insert(layers, 1, {filename = (source.shadow_file or source.file .. "-shadow") .. ".png", width = source.shadow[1], height = source.shadow[2],
+      scale = s, shift = source.drop, draw_as_shadow = true})
+  end
   data:extend{{
     type = "simple-entity-with-owner", name = name,
     localised_name = {"entity-name.rw-house"}, localised_description = {"entity-description.rw-house"},
@@ -39,13 +47,8 @@ local function house(region, kind, tint)
     collision_box = {{-source.half, -source.half}, {source.half, source.half}},
     selection_box = {{-source.half - 0.1, -source.half - 0.1}, {source.half + 0.1, source.half + 0.1}},
     render_layer = "object",
-    picture = {layers = {
-      {filename = source.shadow_file and (source.shadow_file .. ".png") or (source.file .. "-shadow.png"), width = source.shadow[1], height = source.shadow[2],
-        scale = s, shift = source.drop, draw_as_shadow = true},
-      {filename = source.file .. ".png", width = source.width, height = source.height, x = source.x, y = source.y, scale = s, shift = {0, -0.1}, tint = tint}
-    }}
+    picture = {layers = layers}
   }}
-  house_names[#house_names + 1] = name
 end
 
 local lamp = table.deepcopy(data.raw.lamp["small-lamp"])

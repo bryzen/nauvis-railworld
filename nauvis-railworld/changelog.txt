@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.7.0
+  Features:
+    - Added the ruins city. It lives on plastic, copper and steel.
+    - Added the ruins workshop, the only place to make electromagnetic science packs, superconductors and electromagnetic plants.
+  Changes:
+    - In existing saves, machines making those three elsewhere lose their recipe.
+    - Electromagnetic science packs also need copper plates, and electromagnetic plants also need plastic.
+---------------------------------------------------------------------------------------------------
 Version: 0.6.0
   Features:
     - Added city hubs. Found a city in the volcanic region, keep it supplied and it grows through five levels.

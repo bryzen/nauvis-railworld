@@ -280,7 +280,7 @@ end
 ---- 7. Recycling --------------------------------------------------------------
 -- These were generated from the vanilla ingredients, before the changes above.
 local recycling = require("__recycler__.recycling")
-for _, name in pairs{"rail", "locomotive", "cargo-wagon", "solar-panel-equipment", "cliff-explosives", "agricultural-tower", "biolab",
+for _, name in pairs{"rail", "locomotive", "cargo-wagon", "solar-panel-equipment", "cliff-explosives", "electromagnetic-plant", "agricultural-tower", "biolab",
                      "efficiency-module-3", "productivity-module-3", "spidertron", "overgrowth-yumako-soil", "overgrowth-jellynut-soil"} do
   local unlocks = tech.recycling.effects
   local count = #unlocks
