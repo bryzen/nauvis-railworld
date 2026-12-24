@@ -4,7 +4,11 @@ local distance = settings.startup["rw-region-distance"].value
 -- Regions must neither reach the starting area nor each other
 local radius = math.min(settings.startup["rw-region-radius"].value, distance * 0.6)
 
-local regions = {volcanic = {slot = 0, seed = 77001}, ruins = {slot = 1, seed = 77011}, jungle = {slot = 2, seed = 77021}}
+local regions =
+{
+  volcanic = {slot = 0, seed = 77001}, ruins = {slot = 1, seed = 77011},
+  jungle = {slot = 2, seed = 77021}, frozen = {slot = 3, seed = 77031}
+}
 
 data:extend{{type = "noise-expression", name = "rw_base_angle", expression = "(map_seed_small % 997) / 997 * 2 * pi"}}
 
@@ -43,4 +47,4 @@ for name, region in pairs(regions) do
   }
 end
 -- Edge of whichever region is nearest
-data:extend{{type = "noise-expression", name = "rw_any_edge", expression = "max(rw_volcanic_edge, rw_ruins_edge, rw_jungle_edge)"}}
+data:extend{{type = "noise-expression", name = "rw_any_edge", expression = "max(rw_volcanic_edge, rw_ruins_edge, rw_jungle_edge, rw_frozen_edge)"}}

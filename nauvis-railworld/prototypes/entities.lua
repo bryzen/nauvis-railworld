@@ -68,6 +68,22 @@ tint_sprites(breaker.graphics_set, breaker_tint)
 tint_sprites(breaker.graphics_set_flipped, breaker_tint)
 data:extend{breaker, item("item", "recycler", "rw-scrap-breaker", breaker_tint, {default_import_location = "nauvis"})}
 
+---- Ammonia works: ammonia and lithium, frozen ground only
+data:extend{{type = "recipe-category", name = "rw-frozen-processing"}}
+local works_tint = {0.7, 0.9, 1}
+local works = entity("assembling-machine", "cryogenic-plant", "rw-ammonia-works", works_tint,
+{
+  crafting_categories = {"rw-frozen-processing"},
+  crafting_speed = 2,
+  energy_usage = "1000kW",
+  tile_buildability_rules =
+  {
+    {area = {{-2.4, -2.4}, {2.4, 2.4}}, required_tiles = {layers = {rw_frozen_ground = true}}, remove_on_collision = false}
+  }
+})
+tint_sprites(works.graphics_set, works_tint)
+data:extend{works, item("item", "cryogenic-plant", "rw-ammonia-works", works_tint, {default_import_location = "nauvis"})}
+
 ---- Hub marker
 local hub_tint = {0.55, 0.8, 1}
 local hub = entity("radar", "radar", "rw-hub", hub_tint,
@@ -107,6 +123,15 @@ local charged = entity("locomotive", "locomotive", "rw-superconducting-locomotiv
 charged.energy_source.fuel_categories = {"chemical", "rw-charge"}
 charged.energy_source.burnt_inventory_size = 2
 data:extend{charged, item("item-with-entity-data", "locomotive", "rw-superconducting-locomotive", charge_tint, {order = "c[rolling-stock]-a[locomotive]-bb"})}
+
+-- Runs on the cells that feed fusion reactors, so one load lasts for ages
+local fusion_tint = {1, 0.8, 0.45}
+local fusion = entity("locomotive", "locomotive", "rw-fusion-locomotive", fusion_tint,
+  {max_speed = 2.8, max_power = "8MW", weight = 3000, braking_force = 90, color = {1, 0.7, 0.2, 1}})
+fusion.energy_source.fuel_categories = {"fusion"}
+fusion.energy_source.fuel_inventory_size = 1
+fusion.energy_source.smoke = nil
+data:extend{fusion, item("item-with-entity-data", "locomotive", "rw-fusion-locomotive", fusion_tint, {order = "c[rolling-stock]-a[locomotive]-bc"})}
 
 -- Carbon fiber wagons: jungle product, half the weight of the tungsten ones and half as much again inside
 local fiber_tint = {0.55, 0.85, 0.5}

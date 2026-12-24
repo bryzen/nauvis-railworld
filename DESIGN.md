@@ -27,9 +27,13 @@ Space Age on one planet. Every other world becomes a distant region of Nauvis, a
 - No spoilage and no creatures, so `prototypes/jungle-recipes.lua` replaces both. Jungle pods stand in for pentapod and biter eggs.
 - Carbon fiber wagons, needing products of the volcanic region and the jungle.
 
+## Built in 0.4
+- Frozen region, using the Aquilo generator. The last region: its frontier tech takes the science of the other three.
+- Ammonia works (frozen ground or ice platforms only). Ice no longer melts under machines.
+- Fusion locomotive, needing products of all four regions.
+
 ## Next
-1. Frozen region (without freezing or heating), with a train tier.
-2. Orbital endgame project supplied by every region. There is no victory condition until then.
+1. Orbital endgame project supplied by every region. There is no victory condition until then.
 
 ## Code map
 - `prototypes/region-noise.lua`: where regions are. `nauvis-map-gen.lua`: what generates in them.

@@ -22,6 +22,14 @@ local regions =
     -- Dry rim, so rails can enter anywhere
     elevation = "lerp(12, gleba_elevation, clamp(rw_jungle_edge / 40, 0, 1))",
     aux = "gleba_aux", moisture = "gleba_moisture", temperature = "gleba_temperature"
+  },
+  {
+    name = "frozen", planet = "aquilo",
+    expressions = {"^aquilo_", "^ammoniacal_ocean", "^brash_ice$", "^icebergs$", "^snow_", "^ice_"},
+    liquids = {["ammoniacal-ocean"] = 8, ["ammoniacal-ocean-2"] = 8, ["brash-ice"] = 8},
+    controls = {"lithium_brine", "fluorine_vent", "aquilo_crude_oil"},
+    elevation = "lerp(12, aquilo_elevation, clamp(rw_frozen_edge / 40, 0, 1))",
+    aux = "aquilo_aux", moisture = "moisture_basic", temperature = "aquilo_temperature"
   }
 }
 for _, region in pairs(regions) do
@@ -42,13 +50,19 @@ if landfill then
   table.insert(landfill, "oil-ocean-shallow-2")
 end
 
--- Gleba gives some prototypes that other planets also use its own distribution.
+-- Ice normally melts under hot machines. Heat plays no part here.
+for _, name in pairs{"ice-rough", "ice-smooth", "ice-platform"} do data.raw.tile[name].collision_mask.layers.meltable = nil end
+data.raw.tile["ice-platform"].collision_mask.layers.rw_frozen_ground = true
+
+-- Planets may give a prototype that others also use their own distribution. (Coal is handled below.)
 local overrides = {}
-for key, expression in pairs(data.raw.planet.gleba.map_gen_settings.property_expression_names) do
-  local category, name, field = key:match("^(%a+):(.+):(%a+)$")
-  if category then
-    overrides[category .. ":" .. name] = overrides[category .. ":" .. name] or {}
-    overrides[category .. ":" .. name][field] = expression
+for _, region in pairs(regions) do
+  for key, expression in pairs(region.settings.property_expression_names or {}) do
+    local category, name, field = key:match("^(%a+):(.+):(%a+)$")
+    if category then
+      overrides[category .. ":" .. name] = overrides[category .. ":" .. name] or {edge = region.edge, fields = {}}
+      overrides[category .. ":" .. name].fields[field] = expression
+    end
   end
 end
 
@@ -85,6 +99,15 @@ end
 -- The Vulcanus starting patches are meant for a first landing. These have to feed a whole hub.
 data.raw["noise-expression"].vulcanus_starting_area_multiplier.expression =
   "lerp(1, 0.3, clamp(0.5 + vulcanus_starting_circle, 0, 1))"
+
+-- The brine runs out, so the central field has to last. Other fields may start closer in.
+data.raw["noise-expression"].aquilo_lithium_brine_richness.expression =
+  "3 * (" .. data.raw["noise-expression"].aquilo_lithium_brine_richness.expression .. ")"
+data.raw["noise-expression"].aquilo_starting_mask.expression = "clamp((rw_frozen_distance - 220) / 40, -1, 1)"
+
+-- Aquilo is nearly all sea. Raise it for larger islands, since hubs need room.
+data.raw["noise-expression"].aquilo_elevation.expression = "lerp(blended, maxed, 0.4) + 7"
+  .. " + max(0, 10 * multioctave_noise{x = rw_frozen_x, y = rw_frozen_y, seed0 = map_seed, seed1 = 77041, octaves = 4, persistence = 0.6, input_scale = 1/60})"
 
 ---- 2. Blend the climate and height properties.
 local function blend(name, property, outside)
@@ -166,10 +189,10 @@ for type_name, prototypes in pairs(data.raw) do
       local override = overrides[category .. ":" .. name]
       if name == "coal" then -- done above
       elseif override and prototype.autoplace then
-        for field, expression in pairs(override) do
+        for field, expression in pairs(override.fields) do
           local outside = temperate[name] and prototype.autoplace[field .. "_expression"] or 0
           prototype.autoplace[field .. "_expression"] =
-            "if(rw_jungle_edge > 0, " .. expression .. ", if(rw_any_edge > 0, 0, " .. outside .. "))"
+            "if(" .. override.edge .. " > 0, " .. expression .. ", if(rw_any_edge > 0, 0, " .. outside .. "))"
         end
       elseif control == "gleba_plants" then restrict(prototype, regions[3], "0")
       elseif owner[category][name] then restrict(prototype, owner[category][name], "0")

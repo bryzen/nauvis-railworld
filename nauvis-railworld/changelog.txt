@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.4.0
+  Features:
+    - Added the frozen region with ammonia, lithium brine, fluorine and oil. Nothing freezes and nothing needs heating.
+    - Added the ammonia works and the fusion locomotive.
+    - Cryogenic science, quantum processors, fusion power, foundation and legendary quality can be researched.
+    - Existing saves gain the new region where nothing has been built yet.
+---------------------------------------------------------------------------------------------------
 Version: 0.3.0
   Features:
     - Added the jungle region with yumako, jellynut and everything grown from them. Nothing spoils.

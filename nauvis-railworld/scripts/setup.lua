@@ -3,7 +3,8 @@ local events = require("scripts.events")
 
 local REGIONS = {["rw-volcanic-frontier"] = {prefix = "rw_volcanic", icon = "tungsten-ore", name = {"rw.region-volcanic"}, tag = "Volcanic region"},
   ["rw-ruins-frontier"] = {prefix = "rw_ruins", icon = "scrap", name = {"rw.region-ruins"}, tag = "Scrap ruins"},
-  ["rw-jungle-frontier"] = {prefix = "rw_jungle", icon = "yumako", name = {"rw.region-jungle"}, tag = "Jungle"}}
+  ["rw-jungle-frontier"] = {prefix = "rw_jungle", icon = "yumako", name = {"rw.region-jungle"}, tag = "Jungle"},
+  ["rw-frozen-frontier"] = {prefix = "rw_frozen", icon = "lithium", name = {"rw.region-frozen"}, tag = "Frozen region"}}
 
 local function make_peaceful()
   storage.pending_regions = storage.pending_regions or {}

@@ -28,7 +28,7 @@ end
 
 ---- 2. Tech changes ----------------------------------------------------------
 local frontiers = {["planet-discovery-vulcanus"] = "rw-volcanic-frontier", ["planet-discovery-fulgora"] = "rw-ruins-frontier",
-                   ["planet-discovery-gleba"] = "rw-jungle-frontier",
+                   ["planet-discovery-gleba"] = "rw-jungle-frontier", ["planet-discovery-aquilo"] = "rw-frozen-frontier",
                    -- Combat techs whose successors now depend on the jungle instead
                    ["biter-egg-handling"] = "agricultural-science-pack", ["rocket-turret"] = "carbon-fiber"}
 for _, prototype in pairs(tech) do
@@ -81,11 +81,13 @@ recipe["solar-panel-equipment"].ingredients = {
 for _, name in pairs{"molten-iron-from-lava", "molten-copper-from-lava", "tungsten-carbide", "tungsten-plate"} do
   recipe[name].categories = {"rw-volcanic-processing"}
 end
+for _, name in pairs{"ammoniacal-solution-separation", "lithium"} do recipe[name].categories = {"rw-frozen-processing"} end
 -- By hand still works anywhere, but only a breaker does it at scale
 recipe["scrap-recycling"].categories = {"rw-ruins-processing", "hand-crafting"}
 for _, name in pairs{"metallurgic-science-pack", "acid-neutralisation", "foundry", "big-mining-drill",
                      "turbo-transport-belt", "turbo-underground-belt", "turbo-splitter",
-                     "recycler", "electromagnetic-plant", "electromagnetic-science-pack"} do
+                     "recycler", "electromagnetic-plant", "electromagnetic-science-pack",
+                     "cryogenic-plant", "cryogenic-science-pack", "quantum-processor", "fusion-reactor", "fusion-generator"} do
   recipe[name].surface_conditions = nil
 end
 
@@ -96,7 +98,7 @@ local future = set{"space-platform-thruster", "planet-discovery-gleba", "planet-
                    "planet-discovery-vulcanus", "stellar-discovery-solar-system-edge", "lightning-collector", "rail-support-foundations", "heating-tower"}
 local packs = set{"automation-science-pack", "logistic-science-pack", "chemical-science-pack", "production-science-pack",
                   "utility-science-pack", "space-science-pack", "metallurgic-science-pack", "electromagnetic-science-pack",
-                  "agricultural-science-pack"}
+                  "agricultural-science-pack", "cryogenic-science-pack"}
 
 -- A removed military prerequisite is replaced by that tech's own prerequisites.
 local function surviving(name, into, seen)

@@ -27,3 +27,8 @@ tech("rw-jungle-frontier", "planet-discovery-gleba", {"automated-rail-transporta
   {"automation", "logistic", "chemical"}, {})
 tech("rw-fiber-wagons", "carbon-fiber", {"rw-tungsten-trains", "carbon-fiber", "low-density-structure"}, 1000, 30,
   {"automation", "logistic", "chemical", "metallurgic", "agricultural"}, {"rw-fiber-cargo-wagon", "rw-fiber-fluid-wagon"})
+tech("rw-frozen-frontier", "planet-discovery-aquilo", {"elevated-rail", "metallurgic-science-pack", "electromagnetic-science-pack", "agricultural-science-pack"}, 1000, 30,
+  {"automation", "logistic", "chemical", "metallurgic", "electromagnetic", "agricultural"},
+  {"rw-ammonia-works", "ammoniacal-solution-separation", "ice-platform", "ice-melting", "solid-fuel-from-ammonia", "ammonia-rocket-fuel"})
+tech("rw-fusion-trains", "fusion-reactor", {"rw-superconducting-trains", "fusion-reactor"}, 2000, 30,
+  {"automation", "logistic", "chemical", "metallurgic", "electromagnetic", "agricultural", "cryogenic"}, {"rw-fusion-locomotive"})
