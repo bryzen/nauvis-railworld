@@ -19,12 +19,12 @@ tech("rw-volcanic-frontier", "planet-discovery-vulcanus", {"automated-rail-trans
 tech("rw-tungsten-trains", "railway", {"metallurgic-science-pack", "electric-engine", "processing-unit", "fluid-wagon"}, 500, 30,
   {"automation", "logistic", "chemical", "metallurgic"}, {"rw-tungsten-locomotive", "rw-heavy-cargo-wagon", "rw-heavy-fluid-wagon"})
 tech("rw-ruins-frontier", "planet-discovery-fulgora", {"elevated-rail", "chemical-science-pack"}, 300, 30,
-  {"automation", "logistic", "chemical"}, {"rw-scrap-breaker"})
+  {"automation", "logistic", "chemical"}, {"rw-scrap-breaker", "rw-ruins-workshop"})
 tech("rw-superconducting-trains", "electromagnetic-plant", {"rw-tungsten-trains", "electromagnetic-science-pack"}, 1000, 30,
   {"automation", "logistic", "chemical", "metallurgic", "electromagnetic"}, {"rw-superconducting-locomotive", "rw-empty-cell", "rw-charge-cell"})
 
-tech("rw-jungle-frontier", "planet-discovery-gleba", {"automated-rail-transportation", "landfill", "chemical-science-pack"}, 300, 30,
-  {"automation", "logistic", "chemical"}, {})
+tech("rw-jungle-frontier", "planet-discovery-gleba", {"automated-rail-transportation", "landfill", "concrete", "chemical-science-pack"}, 300, 30,
+  {"automation", "logistic", "chemical"}, {"rw-jungle-workshop"})
 tech("rw-fiber-wagons", "carbon-fiber", {"rw-tungsten-trains", "carbon-fiber", "low-density-structure"}, 1000, 30,
   {"automation", "logistic", "chemical", "metallurgic", "agricultural"}, {"rw-fiber-cargo-wagon", "rw-fiber-fluid-wagon"})
 tech("rw-frozen-frontier", "planet-discovery-aquilo", {"elevated-rail", "metallurgic-science-pack", "electromagnetic-science-pack", "agricultural-science-pack"}, 1000, 30,

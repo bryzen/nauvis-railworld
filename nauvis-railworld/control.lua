@@ -1,5 +1,8 @@
 require("scripts.setup")
+require("scripts.cities")
 require("scripts.gui")
+require("scripts.trade")
 require("scripts.ring")
+require("scripts.remote")
 local events = require("scripts.events")
 events.install()

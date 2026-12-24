@@ -44,7 +44,7 @@ local function retune(name, prerequisites, count, time, packs)
 end
 retune("engine", {"steel-processing"}, 50, 10, {"automation"})
 retune("railway", {"engine", "logistics"}, 50, 15, {"automation"})
-retune("automated-rail-transportation", {"railway"}, 50, 15, {"automation"})
+retune("automated-rail-transportation", {"railway", "radar"}, 50, 15, {"automation"})
 retune("fluid-wagon", {"railway", "fluid-handling"}, 75, 15, {"automation", "logistic"})
 retune("braking-force-1", {"railway", "logistic-science-pack"}, 100, 30, {"automation", "logistic"})
 retune("braking-force-2", {"braking-force-1", "chemical-science-pack"}, 150, 30, {"automation", "logistic", "chemical"})
@@ -92,6 +92,7 @@ for _, name in pairs{"metallurgic-science-pack", "acid-neutralisation", "foundry
 end
 
 require("prototypes.jungle-recipes")
+require("prototypes.city-industry")
 
 ---- 5. Remove military and not-yet-reachable techs ---------------------------
 local future = set{"space-platform-thruster", "planet-discovery-gleba", "planet-discovery-fulgora", "planet-discovery-aquilo",
@@ -279,7 +280,7 @@ end
 ---- 7. Recycling --------------------------------------------------------------
 -- These were generated from the vanilla ingredients, before the changes above.
 local recycling = require("__recycler__.recycling")
-for _, name in pairs{"rail", "locomotive", "cargo-wagon", "solar-panel-equipment", "cliff-explosives", "agricultural-tower", "biolab",
+for _, name in pairs{"rail", "locomotive", "cargo-wagon", "solar-panel-equipment", "cliff-explosives", "electromagnetic-plant", "agricultural-tower", "biolab",
                      "efficiency-module-3", "productivity-module-3", "spidertron", "overgrowth-yumako-soil", "overgrowth-jellynut-soil"} do
   local unlocks = tech.recycling.effects
   local count = #unlocks
