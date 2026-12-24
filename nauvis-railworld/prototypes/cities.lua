@@ -24,6 +24,7 @@ local house_sprites =
   furnace = {file = base .. "steel-furnace/steel-furnace", width = 171, height = 174, shadow = {277, 85}, scale = 0.5, half = 0.9, drop = {0.6, 0.35}},
   roboport = {file = base .. "roboport/roboport-base", width = 228, height = 277, shadow_file = base .. "roboport/roboport-shadow", shadow = {294, 201}, scale = 0.38, half = 1.2, drop = {0.6, 0.4}},
   accumulator = {file = base .. "accumulator/accumulator", width = 130, height = 189, shadow = {234, 106}, scale = 0.45, half = 0.9, drop = {0.8, 0.2}},
+  igloo = {file = "__space-age__/graphics/entity/cryogenic-plant/cryogenic-plant-main", width = 380, height = 396, shadow_file = "__space-age__/graphics/entity/cryogenic-plant/cryogenic-plant-shadow", shadow = {462, 310}, scale = 0.28, half = 1.35, drop = {0.4, 0.2}},
   greenhouse = {file = "__space-age__/graphics/entity/biochamber/biochamber", width = 238, height = 268, shadow = {268, 190}, scale = 0.42, half = 1.3, drop = {0.4, 0.2}},
   biolab = {file = "__space-age__/graphics/entity/biolab/biolab-anim", width = 366, height = 404, shadow_file = "__space-age__/graphics/entity/biolab/biolab-shadow", shadow = {476, 262}, scale = 0.28, half = 1.35, drop = {0.5, 0.3}},
   -- Old Fulgoran buildings, with their shadows already in the picture

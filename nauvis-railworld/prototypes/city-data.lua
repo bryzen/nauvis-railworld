@@ -7,7 +7,7 @@ local cities =
   minutes = {10, 20, 30, 45, 60}, -- fully supplied minutes to reach each level
   growth = 0.5,                   -- each level adds this share of the base amount to every need
   bonus = 0.1,                    -- productivity per level
-  order = {"volcanic", "ruins", "jungle"},
+  order = {"volcanic", "ruins", "jungle", "frozen"},
   regions = {}
 }
 
@@ -51,6 +51,20 @@ cities.regions.jungle =
   boosted = {"agricultural-science-pack", "carbon-fiber", "bioflux"},
   exports = {"agricultural-science-pack", "carbon-fiber", "bioflux", "yumako", "jellynut"},
   houses = {"greenhouse", "storage-tank", "biolab", "greenhouse"}
+}
+
+cities.regions.frozen =
+{
+  frontier = "rw-frozen-frontier", icon = "lithium", tint = {0.78, 0.92, 1},
+  goods = {
+    {"steel-plate", 20, 0}, {"concrete", 40, 0}, {"copper-plate", 40, 0},
+    {"plastic-bar", 20, 2}, {"carbon-fiber", 4, 3}, {"tungsten-plate", 4, 4}
+  },
+  machine = "rw-frozen-processing",
+  industry = {"cryogenic-science-pack", "quantum-processor", "fusion-power-cell"},
+  boosted = {"cryogenic-science-pack", "quantum-processor", "fusion-power-cell", "lithium", "ammoniacal-solution-separation"},
+  exports = {"cryogenic-science-pack", "quantum-processor", "fusion-power-cell", "lithium", "lithium-plate"},
+  houses = {"igloo", "storage-tank", "reactor", "accumulator"}
 }
 
 return cities

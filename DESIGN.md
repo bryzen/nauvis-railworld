@@ -52,6 +52,10 @@ Space Age on one planet. Every other world becomes a distant region of Nauvis, a
 ## Built in 0.8
 - The jungle city, and an electric jungle workshop for its finished goods. Crops and everything else after harvest are unchanged.
 
+## Built in 0.9
+- The frozen city. The ammonia works now also makes its finished goods.
+- Every city's last two needs come from other regions, so the cities depend on each other once they are large.
+
 ## Next
 Balance and polish from actual play.
 

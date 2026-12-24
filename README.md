@@ -1,6 +1,6 @@
 # Nauvis Railworld
 
-A Factorio 2.1 Space Age mod where you never leave the starting planet. The other planets become distant regions of Nauvis, and trains tie them together into one network of specialised hubs.
+A Factorio 2.1 Space Age mod where you never leave the starting planet. The other planets become distant regions of Nauvis, and trains tie them together into one network of cities that trade with your home base.
 
 There are no enemies and no military items. Nothing spoils, and nothing freezes or needs heating.
 
@@ -30,6 +30,7 @@ Build a city hub in a region and it becomes a city: it uses up goods from home, 
 | Volcanic | Water barrels, plastic, electronic circuits | Advanced circuits, superconductors, carbon fiber | Volcanic science, tungsten, foundries, big mining drills |
 | Scrap ruins | Plastic, copper plates, steel | Electric engines, tungsten plate, bioflux | Electromagnetic science, superconductors, electromagnetic plants |
 | Jungle | Steel, concrete, electronic circuits | Advanced circuits, tungsten carbide, superconductors | Agricultural science, carbon fiber, bioflux |
+| Frozen | Steel, concrete, copper plates | Plastic, carbon fiber, tungsten plate | Cryogenic science, quantum processors, fusion power cells, lithium |
 
 ## Trains and hubs
 

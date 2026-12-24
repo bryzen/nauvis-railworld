@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.9.0
+  Features:
+    - Added the frozen city. It lives on steel, concrete and copper. All four regions now have a city.
+  Changes:
+    - Cryogenic science packs, quantum processors and fusion power cells are now made in the ammonia works. In existing saves, machines making them elsewhere lose their recipe.
+    - Cryogenic science packs also need copper plates.
+    - Jungle frontier now needs concrete first, and automated rail transportation needs radar, since city hubs are built from both.
+---------------------------------------------------------------------------------------------------
 Version: 0.8.0
   Features:
     - Added the jungle city. It lives on steel, concrete and electronic circuits.

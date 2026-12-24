@@ -23,3 +23,5 @@ import("electromagnetic-science-pack", "copper-plate", 2)
 import("electromagnetic-plant", "plastic-bar", 20)
 -- There is no coal in the jungle, so the carbon in carbon fiber already comes from elsewhere
 import("agricultural-science-pack", "electronic-circuit", 1)
+-- No metal at all in the frozen region. Quantum processors and fusion cells already use other regions' goods.
+import("cryogenic-science-pack", "copper-plate", 2)

@@ -44,7 +44,7 @@ local function retune(name, prerequisites, count, time, packs)
 end
 retune("engine", {"steel-processing"}, 50, 10, {"automation"})
 retune("railway", {"engine", "logistics"}, 50, 15, {"automation"})
-retune("automated-rail-transportation", {"railway"}, 50, 15, {"automation"})
+retune("automated-rail-transportation", {"railway", "radar"}, 50, 15, {"automation"})
 retune("fluid-wagon", {"railway", "fluid-handling"}, 75, 15, {"automation", "logistic"})
 retune("braking-force-1", {"railway", "logistic-science-pack"}, 100, 30, {"automation", "logistic"})
 retune("braking-force-2", {"braking-force-1", "chemical-science-pack"}, 150, 30, {"automation", "logistic", "chemical"})
