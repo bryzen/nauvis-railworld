@@ -6,7 +6,7 @@ There are no enemies and no military items. Nothing spoils, and nothing freezes 
 
 ## Regions
 
-Each region lies in its own compass direction, about 1,500 tiles from the start by default. The directions depend on the map seed. Raw materials come from their own region, but nearly everything made from them can be built anywhere.
+Each region lies in its own compass direction, about 1,500 tiles from the start by default. The directions depend on the map seed. Raw materials, regional science and a few signature products are made in their own region. Everything else can be built anywhere.
 
 | Region | Based on | What you go there for |
 |---|---|---|
@@ -14,6 +14,20 @@ Each region lies in its own compass direction, about 1,500 tiles from the start 
 | Scrap ruins | Fulgora | Scrap, holmium, heavy oil |
 | Jungle | Gleba | Yumako, jellynut and everything grown from them |
 | Frozen | Aquilo | Ammonia, lithium, fluorine, oil |
+
+## Cities
+
+Build a city hub in a region and it becomes a city: it uses up goods from home, and sends finished products back.
+
+- Trains unload into the hub, which keeps room for each good it needs.
+- A supplied city grows through five levels. Each level adds 10% productivity to that region's own recipes, and more buildings.
+- Higher levels also ask for goods from other regions.
+- If supplies run short, growth and the bonus pause. A city never shrinks, and keeps its level if you move its hub.
+- The trade window shows what every city needs, lacks and ships.
+
+| City | Needs from home | Later also needs | Makes |
+|---|---|---|---|
+| Volcanic | Water barrels, plastic, electronic circuits | Advanced circuits, superconductors, carbon fiber | Volcanic science, tungsten, foundries, big mining drills |
 
 ## Trains and hubs
 
@@ -33,6 +47,7 @@ Build a ring around Nauvis. Each quarter uses parts from one region, launched by
 |---|---|
 | Ctrl + Shift + E | Call an express railcar |
 | Ctrl + Shift + H | Open the hub directory |
+| Ctrl + Shift + T | Open the city trade window |
 | Ctrl + Shift + O | Open the orbital ring progress window |
 
 Each one also has a toolbar button, and becomes available with its research.
@@ -51,6 +66,7 @@ Use a new game, not an existing Space Age save: the mod removes the other planet
 
 - **Region distance** and **Region radius** (startup): set these before starting a game, and don't change them for an existing save.
 - **Hub radius** (per map): how far a hub marker reaches.
+- **City demand** (per map): how much cities use up. The default is 100%.
 - **Orbital ring sections per quarter** (per map): how big the endgame project is. The default is 100.
 
 ## Status

@@ -1,0 +1,28 @@
+-- What each region's city needs, makes and looks like. Shared by the prototypes and the scripts.
+-- goods: {item, amount per minute at level 0, level at which the city starts asking for it}
+-- industry: recipes that only run in the region. boosted: recipes the city's level makes more productive.
+local cities =
+{
+  max_level = 5,
+  minutes = {10, 20, 30, 45, 60}, -- fully supplied minutes to reach each level
+  growth = 0.5,                   -- each level adds this share of the base amount to every need
+  bonus = 0.1,                    -- productivity per level
+  order = {"volcanic"},
+  regions = {}
+}
+
+cities.regions.volcanic =
+{
+  frontier = "rw-volcanic-frontier", icon = "tungsten-ore", tint = {1, 0.78, 0.68},
+  goods = {
+    {"water-barrel", 4, 0, returns = "barrel"}, {"plastic-bar", 20, 0}, {"electronic-circuit", 30, 0},
+    {"advanced-circuit", 8, 2}, {"superconductor", 4, 3}, {"carbon-fiber", 4, 4}
+  },
+  machine = "rw-volcanic-processing",
+  industry = {"metallurgic-science-pack", "foundry", "big-mining-drill"},
+  boosted = {"metallurgic-science-pack", "tungsten-carbide", "tungsten-plate", "molten-iron-from-lava", "molten-copper-from-lava"},
+  exports = {"metallurgic-science-pack", "tungsten-plate", "tungsten-carbide", "foundry", "big-mining-drill"},
+  houses = {"storage-tank", "reactor", "furnace", "roboport"}
+}
+
+return cities

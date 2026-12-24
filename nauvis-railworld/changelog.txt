@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.0
+  Features:
+    - Added city hubs. Found a city in the volcanic region, keep it supplied and it grows through five levels.
+    - Each level adds 10% productivity to the region's own smelting and science, and new buildings around the hub.
+    - Added a trade window showing what each city needs, lacks and ships, and a setting for how much cities use.
+    - Hub statistics now count mining drills and agricultural towers.
+  Changes:
+    - Volcanic science packs, foundries and big mining drills are now made in the volcanic refinery. In existing saves, machines making them elsewhere lose their recipe.
+    - Volcanic science packs also need plastic.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.0
   Features:
     - Added the orbital ring, a late project in four quarters, each built from one region's products and assembled on a space platform.

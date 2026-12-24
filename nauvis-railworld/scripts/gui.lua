@@ -1,6 +1,8 @@
 local events = require("scripts.events")
 local hubs = require("scripts.hubs")
 local express = require("scripts.express")
+local cities = require("scripts.cities")
+local trade = require("scripts.trade")
 
 local PANEL, DIRECTORY = "rw_hub_panel", "rw_directory"
 
@@ -34,6 +36,8 @@ end
 local function fill_stats(frame, hub)
   local stats = frame.stats
   stats.clear()
+  local city = hub.entity.valid and cities.of_entity(hub.entity)
+  if city then trade.describe(stats, city) end
   stats.add{type = "label", caption = {"rw.arrivals", hub.arrivals}}
   add_totals(stats, {"rw.produced"}, hub.produced)
   add_totals(stats, {"rw.delivered"}, hub.delivered)
@@ -48,12 +52,12 @@ end
 events.on(defines.events.on_gui_opened, function(event)
   local entity = event.entity
   local player = game.get_player(event.player_index)
-  if not (entity and entity.valid and entity.name == "rw-hub") then return end
-  close_panel(player)
+  if not (entity and entity.valid and entity.unit_number) then return end
   local hub = storage.hubs[entity.unit_number]
+  close_panel(player)
   if not hub then return end
   local frame = player.gui.relative.add{type = "frame", name = PANEL, direction = "vertical", caption = {"rw.hub-title"}, tags = {hub = hub.unit},
-    anchor = {gui = defines.relative_gui_type.radar_gui, position = defines.relative_gui_position.right, name = "rw-hub"}}
+    anchor = {gui = defines.relative_gui_type[entity.type == "container" and "container_gui" or "radar_gui"], position = defines.relative_gui_position.right, name = entity.name}}
   local row = frame.add{type = "flow", name = "name_row", direction = "horizontal"}
   row.style.vertical_align = "center"
   row.add{type = "label", caption = {"rw.name"}}
@@ -63,7 +67,7 @@ events.on(defines.events.on_gui_opened, function(event)
   fill_stats(frame, hub)
 end)
 events.on(defines.events.on_gui_closed, function(event)
-  if event.entity and event.entity.valid and event.entity.name == "rw-hub" then close_panel(game.get_player(event.player_index)) end
+  if event.entity and event.entity.valid and event.entity.unit_number and storage.hubs[event.entity.unit_number] then close_panel(game.get_player(event.player_index)) end
 end)
 
 local function rename_from(element)

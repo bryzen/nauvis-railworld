@@ -92,6 +92,7 @@ for _, name in pairs{"metallurgic-science-pack", "acid-neutralisation", "foundry
 end
 
 require("prototypes.jungle-recipes")
+require("prototypes.city-industry")
 
 ---- 5. Remove military and not-yet-reachable techs ---------------------------
 local future = set{"space-platform-thruster", "planet-discovery-gleba", "planet-discovery-fulgora", "planet-discovery-aquilo",

@@ -4,12 +4,16 @@ local hubs = {}
 
 local NAME = "rw-hub"
 local MACHINES = {"assembling-machine", "furnace"}
+local LABEL_HEIGHT = {container = -5.2} -- city hubs are containers, and taller than a marker
 
 local function distance_squared(a, b) return (a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 end
 local function add(totals, key, amount) if amount ~= 0 then totals[key] = (totals[key] or 0) + amount end end
 
 function hubs.radius() return settings.global["rw-hub-radius"].value end
 function hubs.all() return storage.hubs end
+function hubs.of(entity) return storage.hubs[entity.unit_number] end
+local renamed = {}
+function hubs.on_renamed(handler) renamed[#renamed + 1] = handler end
 
 local function init()
   storage.hubs = storage.hubs or {}
@@ -39,13 +43,13 @@ local function refresh_label(hub)
   if hub.label and hub.label.valid then
     hub.label.text = hub.name
   else
-    hub.label = rendering.draw_text{text = hub.name, surface = entity.surface, target = {entity = entity, offset = {0, -3.6}},
+    hub.label = rendering.draw_text{text = hub.name, surface = entity.surface, target = {entity = entity, offset = {0, LABEL_HEIGHT[entity.type] or -3.6}},
       color = {0.8, 0.93, 1}, scale = 2, alignment = "center", forces = {entity.force}, scale_with_zoom = false}
   end
   if hub.tag and hub.tag.valid then
     if hub.tag.text ~= hub.name then hub.tag.text = hub.name end
   else
-    hub.tag = entity.force.add_chart_tag(entity.surface, {position = entity.position, text = hub.name, icon = {type = "item", name = NAME}})
+    hub.tag = entity.force.add_chart_tag(entity.surface, {position = entity.position, text = hub.name, icon = {type = "item", name = entity.name}})
   end
 end
 
@@ -55,6 +59,7 @@ function hubs.rename(hub, name)
   hub.name = name
   if hub.entity.backer_name ~= nil and hub.entity.backer_name ~= name then hub.entity.backer_name = name end
   refresh_label(hub)
+  for _, handler in ipairs(renamed) do handler(hub) end
 end
 
 local STARTS = {"Iron", "Copper", "Cinder", "Ash", "Stone", "Coal", "Steam", "Rail", "Signal", "Ember", "North", "West", "Oak", "Gear", "Slate", "Amber", "River", "High", "Long", "Black"}
@@ -71,10 +76,10 @@ local function town_name()
   return name
 end
 
-local function register(entity)
+local function register(entity, name)
   if storage.hubs[entity.unit_number] then return end
   local hub = {entity = entity, unit = entity.unit_number, produced = {}, delivered = {}, shipped = {}, arrivals = 0, founded = game.tick}
-  hub.name = town_name()
+  hub.name = name or town_name()
   storage.hubs[entity.unit_number] = hub
   hubs.rename(hub, hub.name)
   script.register_on_object_destroyed(entity)
@@ -100,13 +105,38 @@ events.on(defines.events.on_entity_renamed, function(event)
 end)
 
 ---- Production ---------------------------------------------------------------
+-- Drills keep no count of what they dig, so it is worked out from their speed while they run.
+local function count_drill(hub, drill, seconds)
+  local target = drill.status == defines.entity_status.working and drill.mining_target
+  if not target then return end
+  local mined = target.prototype.mineable_properties
+  local speed = drill.prototype.mining_speed * (1 + drill.speed_bonus) * (1 + drill.productivity_bonus)
+  if target.prototype.infinite_resource then speed = speed * target.amount / target.prototype.normal_resource_amount end
+  for _, product in pairs(mined.products or {}) do
+    add(hub.produced, product.type .. "/" .. product.name, seconds * speed / mined.mining_time * hubs.average_amount(product))
+  end
+end
+events.on(defines.events.on_tower_mined_plant, function(event)
+  local tower = event.tower
+  local hub = hubs.at(tower.surface, tower.position, tower.force)
+  if not hub then return end
+  for _, stack in pairs(event.buffer.get_contents()) do add(hub.produced, "item/" .. stack.name, stack.count) end
+end)
+
 local function average_amount(product)
   local amount = product.amount or ((product.amount_min or 0) + (product.amount_max or 0)) / 2
   return amount * (product.independent_probability or product.probability or 1)
 end
 
+hubs.average_amount = average_amount
+
 function hubs.count_production(hub)
   local entity = hub.entity
+  local seconds = (game.tick - (hub.scanned or game.tick)) / 60
+  hub.scanned = game.tick
+  for _, drill in pairs(entity.surface.find_entities_filtered{position = entity.position, radius = hubs.radius(), type = "mining-drill", force = entity.force}) do
+    if hubs.at(entity.surface, drill.position, entity.force) == hub then count_drill(hub, drill, seconds) end
+  end
   local machines = entity.surface.find_entities_filtered{position = entity.position, radius = hubs.radius(), type = MACHINES, force = entity.force}
   for _, machine in pairs(machines) do
     local owner = hubs.at(entity.surface, machine.position, entity.force)
