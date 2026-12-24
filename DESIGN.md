@@ -16,8 +16,14 @@ Space Age on one planet. Every other world becomes a distant region of Nauvis, a
 - Red-science rail, cheaper track, track crew drones, tungsten train tier, express railcars, hub markers.
 - Techs that depend on later regions are hidden.
 
+## Built in 0.2
+- Scrap ruins, using the Fulgora generator. No lightning, and no cliffs around the islands.
+- Scrap breaker (ruins ground only). Everything after scrap works anywhere.
+- Superconducting locomotive, needing products of both regions, and rechargeable charge cells.
+- Upgrade step in `scripts/setup.lua` that adds new regions to old saves.
+
 ## Next
-1. Scrap ruins, jungle and frozen regions, each with a train tier.
+1. Jungle and frozen regions, each with a train tier.
 2. Orbital endgame project supplied by every region. There is no victory condition until then.
 
 ## Code map

@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+  Features:
+    - Added the scrap ruins region with scrap, holmium and a sea of heavy oil.
+    - Added the scrap breaker, superconducting locomotive and charge cells.
+    - Existing saves gain the new region where nothing has been built yet.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
   Features:
     - First playable version with Nauvis and the volcanic region.

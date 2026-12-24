@@ -18,10 +18,10 @@ for type_name, prototypes in pairs(data.raw) do
     local simulation = prototype.factoriopedia_simulation
     if type(simulation) == "table" and gone[simulation.planet] then prototype.factoriopedia_simulation = nil end
     if type_name == "ambient-sound" and prototype.planets then
-      -- Volcanic music joins the Nauvis playlist; other planets' tracks go
+      -- Music of regions that exist joins the Nauvis playlist; other planets' tracks go
       local keep, planets = false, {}
       for _, planet in pairs(prototype.planets) do
-        if planet == "nauvis" or (planet == "vulcanus" and prototype.track_type ~= "hero-track") then keep = true end
+        if planet == "nauvis" or ((planet == "vulcanus" or planet == "fulgora") and prototype.track_type ~= "hero-track") then keep = true end
         if not gone[planet] and planet ~= "nauvis" then planets[#planets + 1] = planet end
       end
       if keep then planets[#planets + 1] = "nauvis" end

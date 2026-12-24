@@ -51,6 +51,23 @@ local refinery = entity("assembling-machine", "foundry", "rw-volcanic-refinery",
 tint_sprites(refinery.graphics_set, refinery_tint)
 data:extend{refinery, item("item", "foundry", "rw-volcanic-refinery", refinery_tint, {order = "d[foundry]-0", default_import_location = "nauvis"})}
 
+---- Scrap breaker: scrap recycling, ruins ground only
+data:extend{{type = "recipe-category", name = "rw-ruins-processing"}}
+local breaker_tint = {0.85, 0.7, 1}
+local breaker = entity("furnace", "recycler", "rw-scrap-breaker", breaker_tint,
+{
+  crafting_categories = {"rw-ruins-processing"},
+  crafting_speed = 1,
+  energy_usage = "300kW",
+  tile_buildability_rules =
+  {
+    {area = {{-0.9, -1.9}, {0.9, 1.9}}, required_tiles = {layers = {rw_ruins_ground = true}}, remove_on_collision = false}
+  }
+})
+tint_sprites(breaker.graphics_set, breaker_tint)
+tint_sprites(breaker.graphics_set_flipped, breaker_tint)
+data:extend{breaker, item("item", "recycler", "rw-scrap-breaker", breaker_tint, {default_import_location = "nauvis"})}
+
 ---- Hub marker
 local hub_tint = {0.55, 0.8, 1}
 local hub = entity("radar", "radar", "rw-hub", hub_tint,
@@ -70,12 +87,27 @@ data:extend{
     {max_speed = 1.7, max_power = "1500kW", weight = 2500, braking_force = 25, color = {0.45, 0.3, 0.8, 1}}),
   item("item-with-entity-data", "locomotive", "rw-tungsten-locomotive", tungsten_tint, {order = "c[rolling-stock]-a[locomotive]-b"}),
   entity("cargo-wagon", "cargo-wagon", "rw-heavy-cargo-wagon", tungsten_tint,
-    {inventory_size = 80, weight = 1500, braking_force = 6, max_speed = 2, color = {0.45, 0.3, 0.8, 1}}),
+    {inventory_size = 80, weight = 1500, braking_force = 6, max_speed = 2.5, color = {0.45, 0.3, 0.8, 1}}),
   item("item-with-entity-data", "cargo-wagon", "rw-heavy-cargo-wagon", tungsten_tint, {order = "c[rolling-stock]-b[cargo-wagon]-b"}),
   entity("fluid-wagon", "fluid-wagon", "rw-heavy-fluid-wagon", tungsten_tint,
-    {capacity = 100000, weight = 1500, braking_force = 6, max_speed = 2, color = {0.45, 0.3, 0.8, 1}}),
+    {capacity = 100000, weight = 1500, braking_force = 6, max_speed = 2.5, color = {0.45, 0.3, 0.8, 1}}),
   item("item-with-entity-data", "fluid-wagon", "rw-heavy-fluid-wagon", tungsten_tint, {order = "c[rolling-stock]-c[fluid-wagon]-b"}),
 }
+local charge_tint = {1, 0.55, 0.85}
+data:extend{
+  {type = "fuel-category", name = "rw-charge"},
+  {type = "item", name = "rw-empty-cell", icons = {{icon = data.raw.item.supercapacitor.icon, tint = {0.5, 0.5, 0.55}}},
+    subgroup = "train-transport", order = "y[cell]-a", stack_size = 50},
+  {type = "item", name = "rw-charge-cell", icons = {{icon = data.raw.item.supercapacitor.icon, tint = charge_tint}},
+    subgroup = "train-transport", order = "y[cell]-b", stack_size = 50, fuel_categories = {"rw-charge"}, fuel_value = "50MJ",
+    fuel_acceleration_multiplier = 1.5, fuel_top_speed_multiplier = 1.1, burnt_result = "rw-empty-cell"},
+}
+local charged = entity("locomotive", "locomotive", "rw-superconducting-locomotive", charge_tint,
+  {max_speed = 2.2, max_power = "3MW", weight = 2500, braking_force = 45, color = {0.9, 0.25, 0.65, 1}})
+charged.energy_source.fuel_categories = {"chemical", "rw-charge"}
+charged.energy_source.burnt_inventory_size = 2
+data:extend{charged, item("item-with-entity-data", "locomotive", "rw-superconducting-locomotive", charge_tint, {order = "c[rolling-stock]-a[locomotive]-bb"})}
+
 local express_tint = {0.5, 0.9, 1}
 data:extend{
   entity("locomotive", "locomotive", "rw-express", express_tint,

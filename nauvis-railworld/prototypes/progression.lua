@@ -26,10 +26,10 @@ for name, prototype in pairs(tech) do
 end
 
 ---- 2. Tech changes ----------------------------------------------------------
-tech["planet-discovery-vulcanus"].hidden = true
+local frontiers = {["planet-discovery-vulcanus"] = "rw-volcanic-frontier", ["planet-discovery-fulgora"] = "rw-ruins-frontier"}
 for _, prototype in pairs(tech) do
   for index, name in pairs(prototype.prerequisites or {}) do
-    if name == "planet-discovery-vulcanus" then prototype.prerequisites[index] = "rw-volcanic-frontier" end
+    prototype.prerequisites[index] = frontiers[name] or name
   end
 end
 local function retune(name, prerequisites, count, time, packs)
@@ -72,20 +72,23 @@ recipe["solar-panel-equipment"].ingredients = {
   {type = "item", name = "steel-plate", amount = 5}
 }
 
----- 4. Volcanic recipes ------------------------------------------------------
+---- 4. Regional recipes ------------------------------------------------------
 for _, name in pairs{"molten-iron-from-lava", "molten-copper-from-lava", "tungsten-carbide", "tungsten-plate"} do
   recipe[name].categories = {"rw-volcanic-processing"}
 end
+-- By hand still works anywhere, but only a breaker does it at scale
+recipe["scrap-recycling"].categories = {"rw-ruins-processing", "hand-crafting"}
 for _, name in pairs{"metallurgic-science-pack", "acid-neutralisation", "foundry", "big-mining-drill",
-                     "turbo-transport-belt", "turbo-underground-belt", "turbo-splitter"} do
+                     "turbo-transport-belt", "turbo-underground-belt", "turbo-splitter",
+                     "recycler", "electromagnetic-plant", "electromagnetic-science-pack"} do
   recipe[name].surface_conditions = nil
 end
 
 ---- 5. Remove military and not-yet-reachable techs ---------------------------
 local future = set{"space-platform-thruster", "planet-discovery-gleba", "planet-discovery-fulgora", "planet-discovery-aquilo",
-                   "planet-discovery-vulcanus", "stellar-discovery-solar-system-edge"}
+                   "planet-discovery-vulcanus", "stellar-discovery-solar-system-edge", "lightning-collector", "rail-support-foundations"}
 local packs = set{"automation-science-pack", "logistic-science-pack", "chemical-science-pack", "production-science-pack",
-                  "utility-science-pack", "space-science-pack", "metallurgic-science-pack"}
+                  "utility-science-pack", "space-science-pack", "metallurgic-science-pack", "electromagnetic-science-pack"}
 
 -- A removed military prerequisite is replaced by that tech's own prerequisites.
 local function surviving(name, into, seen)
@@ -121,6 +124,16 @@ while changed do
       for _, parent in pairs(prototype.prerequisites or {}) do blocked = blocked or future[parent] end
       for _, ingredient in pairs(prototype.unit and prototype.unit.ingredients or {}) do blocked = blocked or not packs[ingredient[1]] end
       if blocked then future[name] = true changed = true end
+    end
+  end
+end
+
+-- In vanilla, reaching a planet implied space science. Here it has to be spelled out.
+for name, prototype in pairs(tech) do
+  if not military[name] and not future[name] then
+    local present = set(prototype.prerequisites or {})
+    for _, ingredient in pairs(prototype.unit and prototype.unit.ingredients or {}) do
+      if ingredient[1] ~= name and not present[ingredient[1]] then table.insert(prototype.prerequisites, ingredient[1]) end
     end
   end
 end
@@ -200,15 +213,31 @@ for name, prototype in pairs(recipe) do
     for _, result in pairs(prototype.results or {}) do produced[result.name] = true end
   end
 end
+-- Anything that can be mined on Nauvis stays visible, even if some removed recipe also makes it
+local function count_mined(prototype)
+  local minable = prototype and prototype.minable
+  if not minable then return end
+  if minable.result then produced[minable.result] = true end
+  for _, result in pairs(minable.results or {}) do produced[result.name] = true end
+end
+local placed = data.raw.planet.nauvis.map_gen_settings.autoplace_settings.entity.settings
+for entity_type in pairs(defines.prototypes.entity) do
+  for name, prototype in pairs(data.raw[entity_type] or {}) do
+    if placed[name] or entity_type == "tree" then count_mined(prototype) end
+  end
+end
+
 for name in pairs(removed_recipes) do
-  for _, result in pairs(recipe[name] and recipe[name].results or {}) do
+  -- Recycling returns ingredients, so it says nothing about whether an item is obtainable
+  local results = not name:find("%-recycling$") and recipe[name] and recipe[name].results or {}
+  for _, result in pairs(results) do
     if not produced[result.name] then
       hide_item(result.name)
       if result.type == "fluid" and data.raw.fluid[result.name] then data.raw.fluid[result.name].hidden = true end
     end
   end
 end
-for _, name in pairs{"yumako", "jellynut", "scrap", "holmium-ore", "spoilage", "biter-egg", "promethium-asteroid-chunk"} do hide_item(name) end
+for _, name in pairs{"yumako", "jellynut", "spoilage", "biter-egg", "promethium-asteroid-chunk"} do hide_item(name) end
 
 -- Nothing left to shoot
 data.raw.car.car.guns = nil

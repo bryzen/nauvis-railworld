@@ -17,3 +17,9 @@ recipe("rw-express", 4, {{"engine-unit", 15}, {"electronic-circuit", 20}, {"stee
 recipe("rw-track-drone", 2, {{"engine-unit", 1}, {"electronic-circuit", 5}, {"steel-plate", 2}})
 recipe("rw-crew-harness", 5, {{"steel-plate", 20}, {"electronic-circuit", 10}, {"iron-gear-wheel", 20}})
 recipe("rw-crew-roboport", 5, {{"steel-plate", 10}, {"electronic-circuit", 20}, {"iron-gear-wheel", 20}})
+recipe("rw-scrap-breaker", 5, {{"steel-plate", 30}, {"iron-gear-wheel", 40}, {"concrete", 40}, {"advanced-circuit", 10}})
+recipe("rw-superconducting-locomotive", 10, {{"rw-tungsten-locomotive", 1}, {"superconductor", 40}, {"supercapacitor", 20}, {"holmium-plate", 20}})
+recipe("rw-empty-cell", 5, {{"supercapacitor", 1}, {"holmium-plate", 1}, {"steel-plate", 2}})
+-- Charging costs about as much electricity as the cell holds
+recipe("rw-charge-cell", 50, {{"rw-empty-cell", 1}}, {"electromagnetics"})
+data.raw.recipe["rw-charge-cell"].allow_productivity = false
