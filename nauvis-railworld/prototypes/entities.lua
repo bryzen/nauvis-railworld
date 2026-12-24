@@ -84,6 +84,24 @@ local ruins_workshop = entity("assembling-machine", "electromagnetic-plant", "rw
 tint_sprites(ruins_workshop.graphics_set, breaker_tint)
 data:extend{ruins_workshop, item("item", "electromagnetic-plant", "rw-ruins-workshop", breaker_tint, {default_import_location = "nauvis"})}
 
+---- Jungle workshop: runs on electricity, so it needs no nutrients
+data:extend{{type = "recipe-category", name = "rw-jungle-industry"}}
+local jungle_tint = {0.75, 1, 0.65}
+local jungle_workshop = entity("assembling-machine", "biochamber", "rw-jungle-workshop", jungle_tint,
+{
+  crafting_categories = {"rw-jungle-industry"},
+  crafting_speed = 2,
+  energy_usage = "500kW",
+  energy_source = {type = "electric", usage_priority = "secondary-input"},
+  effect_receiver = {base_effect = {productivity = 0}},
+  tile_buildability_rules =
+  {
+    {area = {{-1.4, -1.4}, {1.4, 1.4}}, required_tiles = {layers = {rw_jungle_ground = true}}, remove_on_collision = false}
+  }
+})
+tint_sprites(jungle_workshop.graphics_set, jungle_tint)
+data:extend{jungle_workshop, item("item", "biochamber", "rw-jungle-workshop", jungle_tint, {default_import_location = "nauvis"})}
+
 ---- Ammonia works: ammonia and lithium, frozen ground only
 data:extend{{type = "recipe-category", name = "rw-frozen-processing"}}
 local works_tint = {0.7, 0.9, 1}

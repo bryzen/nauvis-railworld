@@ -21,6 +21,7 @@ recipe("rw-crew-harness", 5, {{"steel-plate", 20}, {"electronic-circuit", 10}, {
 recipe("rw-crew-roboport", 5, {{"steel-plate", 10}, {"electronic-circuit", 20}, {"iron-gear-wheel", 20}})
 recipe("rw-scrap-breaker", 5, {{"steel-plate", 30}, {"iron-gear-wheel", 40}, {"concrete", 40}, {"advanced-circuit", 10}})
 recipe("rw-ruins-workshop", 10, {{"steel-plate", 40}, {"refined-concrete", 40}, {"advanced-circuit", 20}, {"copper-cable", 50}})
+recipe("rw-jungle-workshop", 10, {{"steel-plate", 30}, {"concrete", 40}, {"electronic-circuit", 30}, {"pipe", 20}})
 recipe("rw-superconducting-locomotive", 10, {{"rw-tungsten-locomotive", 1}, {"superconductor", 40}, {"supercapacitor", 20}, {"holmium-plate", 20}})
 recipe("rw-ammonia-works", 10, {{"steel-plate", 40}, {"refined-concrete", 40}, {"processing-unit", 10}, {"superconductor", 10}, {"pipe", 20}})
 recipe("rw-fusion-locomotive", 15, {{"rw-superconducting-locomotive", 1}, {"quantum-processor", 25}, {"lithium-plate", 50}, {"carbon-fiber", 50}})

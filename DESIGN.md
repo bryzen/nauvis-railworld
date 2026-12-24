@@ -49,6 +49,9 @@ Space Age on one planet. Every other world becomes a distant region of Nauvis, a
 ## Built in 0.7
 - The ruins city, and the ruins workshop for its finished goods, since the breaker can't choose recipes.
 
+## Built in 0.8
+- The jungle city, and an electric jungle workshop for its finished goods. Crops and everything else after harvest are unchanged.
+
 ## Next
 Balance and polish from actual play.
 

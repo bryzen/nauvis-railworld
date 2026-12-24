@@ -29,6 +29,7 @@ Build a city hub in a region and it becomes a city: it uses up goods from home, 
 |---|---|---|---|
 | Volcanic | Water barrels, plastic, electronic circuits | Advanced circuits, superconductors, carbon fiber | Volcanic science, tungsten, foundries, big mining drills |
 | Scrap ruins | Plastic, copper plates, steel | Electric engines, tungsten plate, bioflux | Electromagnetic science, superconductors, electromagnetic plants |
+| Jungle | Steel, concrete, electronic circuits | Advanced circuits, tungsten carbide, superconductors | Agricultural science, carbon fiber, bioflux |
 
 ## Trains and hubs
 

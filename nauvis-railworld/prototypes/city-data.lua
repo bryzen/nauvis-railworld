@@ -7,7 +7,7 @@ local cities =
   minutes = {10, 20, 30, 45, 60}, -- fully supplied minutes to reach each level
   growth = 0.5,                   -- each level adds this share of the base amount to every need
   bonus = 0.1,                    -- productivity per level
-  order = {"volcanic", "ruins"},
+  order = {"volcanic", "ruins", "jungle"},
   regions = {}
 }
 
@@ -37,6 +37,20 @@ cities.regions.ruins =
   boosted = {"electromagnetic-science-pack", "superconductor", "scrap-recycling"},
   exports = {"electromagnetic-science-pack", "superconductor", "electromagnetic-plant", "holmium-plate", "supercapacitor"},
   houses = {"ruin-dome", "accumulator", "ruin-hall", "roboport"}
+}
+
+cities.regions.jungle =
+{
+  frontier = "rw-jungle-frontier", icon = "yumako", tint = {0.8, 1, 0.76},
+  goods = {
+    {"steel-plate", 15, 0}, {"concrete", 40, 0}, {"electronic-circuit", 30, 0},
+    {"advanced-circuit", 8, 2}, {"tungsten-carbide", 4, 3}, {"superconductor", 4, 4}
+  },
+  machine = "rw-jungle-industry",
+  industry = {"agricultural-science-pack", "carbon-fiber", "bioflux"},
+  boosted = {"agricultural-science-pack", "carbon-fiber", "bioflux"},
+  exports = {"agricultural-science-pack", "carbon-fiber", "bioflux", "yumako", "jellynut"},
+  houses = {"greenhouse", "storage-tank", "biolab", "greenhouse"}
 }
 
 return cities

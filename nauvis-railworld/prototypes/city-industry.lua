@@ -21,3 +21,5 @@ import("metallurgic-science-pack", "plastic-bar", 1)
 -- Scrap holds neither plastic nor copper plate. Superconductors already need both.
 import("electromagnetic-science-pack", "copper-plate", 2)
 import("electromagnetic-plant", "plastic-bar", 20)
+-- There is no coal in the jungle, so the carbon in carbon fiber already comes from elsewhere
+import("agricultural-science-pack", "electronic-circuit", 1)

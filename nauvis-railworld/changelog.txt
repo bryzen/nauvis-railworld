@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.8.0
+  Features:
+    - Added the jungle city. It lives on steel, concrete and electronic circuits.
+    - Added the jungle workshop, the only place to make agricultural science packs, carbon fiber and bioflux.
+  Changes:
+    - In existing saves, machines making those three elsewhere lose their recipe.
+    - Agricultural science packs also need an electronic circuit.
+---------------------------------------------------------------------------------------------------
 Version: 0.7.0
   Features:
     - Added the ruins city. It lives on plastic, copper and steel.
